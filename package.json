@@ -1,0 +1,28 @@
+{
+  "name": "muse-switcher-lite",
+  "version": "1.0.0",
+  "description": "Muse Switcher Lite — macOS 极简原生 Meta Muse (muse.ai) 多账号隔离切换器、自动审批与安全存储自动填充工具",
+  "scripts": {
+    "dev:ui": "vite",
+    "build:ui": "vite build",
+    "typecheck": "tsc -p tsconfig.renderer.json --noEmit",
+    "build:app": "bash scripts/build-app.sh",
+    "build:dmg": "bash scripts/build-dmg.sh",
+    "start": "npm run build:app && open \"dist/Muse Switcher Lite.app\"",
+    "test": "tsc -p tsconfig.tests.json && node -e \"const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');const dir=path.join('dist-tests','tests');const files=fs.readdirSync(dir).filter(f=>f.endsWith('.test.js')).sort().map(f=>path.join(dir,f));const r=cp.spawnSync(process.execPath,['--test',...files],{stdio:'inherit'});process.exit(r.status??1);\""
+  },
+  "keywords": [
+    "muse",
+    "meta-muse",
+    "account-switcher",
+    "macos",
+    "swift",
+    "wkwebview"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}

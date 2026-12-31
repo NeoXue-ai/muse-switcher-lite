@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-renderer/
+dist-tests/
+.DS_Store
+*.log
+*.musebackup
+muse-accounts-*.json
+.env
+.env.*
+icons/AppIcon.iconset/
+icons/dmg-bg.png
